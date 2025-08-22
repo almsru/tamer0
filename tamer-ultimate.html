@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تامر جابر للأقمشة</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body { 
+            font-family: 'Tajawal', sans-serif; 
+            background: #0a0a0a;
+            min-height: 100vh;
+            position: relative;
+            overflow-x: hidden;
+        }
+        
+        /* خلفية متحركة */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: linear-gradient(45deg, #0a0a0a, #1a1a2e, #16213e, #0f3460);
+            background-size: 400% 400%;
+            animation: gradientShift 15s ease infinite;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        /* النجوم */
+        .stars {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .star {
+            position: absolute;
+            width: 2px;
+            height: 2px;
+            background: white;
+            border-radius: 50%;
+            animation: twinkle 3s infinite;
+        }
+        
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.5); }
+        }
+        
+        /* الجزيئات */
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+        }
+        
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #ffd700;
+            border-radius: 50%;
+            animation: particleFloat 8s infinite linear;
+            box-shadow: 0 0 10px rgba(255, 215, 0, 0.8);
+        }
+        
+        @keyframes particleFloat {
+            0% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { transform: translateY(-100px) rotate(360deg); opacity: 0; }
+        }
+        
+        .page { display: none; }
+        .page.active { display: block; }
+        
+        .card-hover { 
+            transition: all 0.3s ease; 
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .card-hover:hover { 
+            transform: translateY(-10px); 
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.3);
+            border-color: rgba(255, 215, 0, 0.5);
+        }
+        
+        .gradient-text {
+            background: linear-gradient(45deg, #ffd700, #ffed4e, #ffb347);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .glow-button {
+            background: linear-gradient(45deg, #ffd700, #ffed4e);
+            color: #000;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+        .glow-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(255, 215, 0, 0.4);
+        }
+        
+        .floating { animation: floating 4s ease-in-out infinite; }
+        @keyframes floating { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-20px); } }
+        
+        .pulse-glow { animation: pulse-glow 2s ease-in-out infinite alternate; }
+        @keyframes pulse-glow { 
+            from { box-shadow: 0 0 20px rgba(255, 215, 0, 0.5); } 
+            to { box-shadow: 0 0 30px rgba(255, 215, 0, 0.8); } 
+        }
+        
+        .glass-effect {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .form-input {
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            backdrop-filter: blur(10px);
+            color: white;
+        }
+        .form-input:focus {
+            border-color: #ffd700;
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.3);
+        }
+        
+        .table-row {
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.05);
+        }
+        .table-row:hover {
+            background: rgba(255, 215, 0, 0.1);
+            transform: scale(1.01);
+        }
+    </style>
+</head>
+<body>
+    <!-- الخلفية المتحركة -->
+    <div class="animated-bg"></div>
+    <div class="stars" id="stars"></div>
+    <div class="particles" id="particles"></div>
+    
+    <!-- الصفحة الرئيسية -->
+    <div id="homePage" class="page active">
+        <!-- Header -->
+        <header class="relative z-20">
+            <nav class="glass-effect fixed top-0 left-0 right-0 z-50">
+                <div class="container mx-auto px-6 py-4">
+                    <div class="flex justify-between items-center">
+                        <div class="flex items-center space-x-4 space-x-reverse">
+                            <div class="w-12 h-12 bg-gradient-to-r from-yellow-400 to-yellow-600 rounded-full flex items-center justify-center">
+                                <i class="fas fa-tshirt text-2xl text-gray-800"></i>
+                            </div>
+                            <h1 class="text-2xl font-bold gradient-text">تامر جابر للأقمشة</h1>
+                        </div>
+                        <div class="hidden md:flex space-x-6 space-x-reverse">
+                            <button onclick="showPage('homePage')" class="text-white hover:text-yellow-400 transition-colors px-4 py-2 rounded-lg">الرئيسية</button>
+                            <button onclick="showPage('traderPage')" class="text-white hover:text-yellow-400 transition-colors px-4 py-2 rounded-lg">التجار</button>
+                            <button onclick="showPage('viewerPage')" class="text-white hover:text-yellow-400 transition-colors px-4 py-2 rounded-lg">المشاهدين</button>
+                            <button onclick="showPage('contactPage')" class="text-white hover:text-yellow-400 transition-colors px-4 py-2 rounded-lg">تواصل معنا</button>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+            
+            <!-- Hero Section -->
+            <div class="container mx-auto px-6 py-32 text-center">
+                <h1 class="text-6xl md:text-8xl font-bold mb-6 floating gradient-text">
+                    <span>تامر جابر</span><br>
+                    <span class="text-4xl md:text-6xl">للأقمشة</span>
+                </h1>
+                <p class="text-xl md:text-2xl mb-8 text-gray-300 max-w-3xl mx-auto">
+                    فخامة وجودة لا تُضاهى في عالم الأقمشة الفاخرة
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button onclick="showPage('traderPage')" class="glow-button px-8 py-4 rounded-full text-lg font-bold pulse-glow">
+                        <i class="fas fa-store ml-2"></i>أنا تاجر
+                    </button>
+                    <button onclick="showPage('viewerPage')" class="glass-effect text-white px-8 py-4 rounded-full text-lg font-bold hover:bg-yellow-400 hover:text-gray-800 transition-all">
+                        <i class="fas fa-eye ml-2"></i>أنا مشاهد
+                    </button>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Main Content -->
+        <main class="container mx-auto px-6 py-20">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-white mb-6 gradient-text">مرحباً بكم في عالم الفخامة</h2>
+                <p class="text-xl text-gray-300 max-w-3xl mx-auto">
+                    اختر دورك لتبدأ تجربتك المميزة مع أفضل الأقمشة الفاخرة
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="card-hover p-8 text-center">
+                    <div class="w-20 h-20 bg-gradient-to-r from-blue-500 to-purple-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-store text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">قسم التجار</h3>
+                    <p class="text-gray-300">أضف وإدارة مخزون الأقمشة الخاصة بك بسهولة وأمان</p>
+                </div>
+                
+                <div class="card-hover p-8 text-center">
+                    <div class="w-20 h-20 bg-gradient-to-r from-green-500 to-blue-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-eye text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">قسم المشاهدين</h3>
+                    <p class="text-gray-300">تصفح تشكيلة الأقمشة الفاخرة من أفضل التجار</p>
+                </div>
+                
+                <div class="card-hover p-8 text-center">
+                    <div class="w-20 h-20 bg-gradient-to-r from-yellow-500 to-red-600 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i class="fas fa-star text-3xl text-white"></i>
+                    </div>
+                    <h3 class="text-2xl font-bold text-white mb-4">جودة عالية</h3>
+                    <p class="text-gray-300">نضمن لكم أفضل جودة وأحدث التصاميم في عالم الأقمشة</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- صفحة التجار -->
+    <div id="traderPage" class="page">
+        <div class="container mx-auto px-6 py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-white mb-4 gradient-text">قسم التجار</h2>
+                <p class="text-xl text-gray-300">أضف وإدارة مخزون الأقمشة الخاصة بك</p>
+            </div>
+            
+            <div class="max-w-2xl mx-auto mb-12">
+                <div class="card-hover p-8">
+                    <h3 class="text-2xl font-bold text-white mb-6 text-center">
+                        <i class="fas fa-plus-circle text-yellow-400 ml-2"></i>إضافة قماش جديد
+                    </h3>
+                    
+                    <form id="addFabricForm" class="space-y-6">
+                        <div>
+                            <label class="block text-gray-300 font-semibold mb-2">اسم القماش</label>
+                            <input type="text" id="fabricName" required class="form-input w-full p-4 rounded-lg placeholder-gray-400 focus:outline-none" placeholder="أدخل اسم القماش">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-300 font-semibold mb-2">لون القماش</label>
+                            <input type="text" id="fabricColor" required class="form-input w-full p-4 rounded-lg placeholder-gray-400 focus:outline-none" placeholder="أدخل لون القماش">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-300 font-semibold mb-2">الكمية المتوفرة</label>
+                            <input type="number" id="fabricQuantity" required min="1" class="form-input w-full p-4 rounded-lg placeholder-gray-400 focus:outline-none" placeholder="أدخل الكمية">
+                        </div>
+                        
+                        <div>
+                            <label class="block text-gray-300 font-semibold mb-2">صورة القماش</label>
+                            <div id="imageUploadArea" class="border-3 border-dashed border-gray-400 rounded-lg p-8 text-center cursor-pointer hover:border-yellow-400 transition-colors">
+                                <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                                <p class="text-gray-400">اضغط هنا أو اسحب الصورة لإرفاقها</p>
+                                <input type="file" id="fabricImage" accept="image/*" class="hidden" required>
+                            </div>
+                            <div id="imagePreview" class="mt-4 hidden">
+                                <img id="previewImg" class="w-full h-64 object-cover rounded-lg" alt="معاينة الصورة">
+                            </div>
+                        </div>
+                        
+                        <button type="submit" class="glow-button w-full py-4 rounded-lg font-bold text-lg">
+                            <i class="fas fa-plus ml-2"></i>إضافة القماش
+                        </button>
+                    </form>
+                </div>
+            </div>
+            
+            <div>
+                <h3 class="text-2xl font-bold text-white mb-6 text-center gradient-text">الأقمشة المضافة</h3>
+                <div class="overflow-x-auto">
+                    <table class="w-full glass-effect rounded-lg">
+                        <thead class="bg-gradient-to-r from-gray-800 to-gray-900 text-white">
+                            <tr>
+                                <th class="p-4 text-right">اسم القماش</th>
+                                <th class="p-4 text-right">اللون</th>
+                                <th class="p-4 text-right">الكمية</th>
+                                <th class="p-4 text-right">الصورة</th>
+                                <th class="p-4 text-right">الإجراءات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="fabricsTableBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- صفحة المشاهدين -->
+    <div id="viewerPage" class="page">
+        <div class="container mx-auto px-6 py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-white mb-4 gradient-text">تشكيلة الأقمشة الفاخرة</h2>
+                <p class="text-xl text-gray-300">تصفح أفضل الأقمشة من التجار المميزين</p>
+            </div>
+            
+            <div id="fabricsGallery" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8"></div>
+        </div>
+    </div>
+
+    <!-- صفحة التواصل -->
+    <div id="contactPage" class="page">
+        <div class="container mx-auto px-6 py-20">
+            <div class="text-center mb-12">
+                <h2 class="text-4xl font-bold text-white mb-4 gradient-text">تواصل معنا</h2>
+                <p class="text-xl text-gray-300">نحن هنا لمساعدتك في كل ما تحتاجه</p>
+            </div>
+            
+            <div class="max-w-4xl mx-auto">
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div class="card-hover p-8">
+                        <h3 class="text-2xl font-bold text-white mb-6 text-center">معلومات التواصل</h3>
+                        <div class="space-y-4">
+                            <div class="flex items-center space-x-4 space-x-reverse">
+                                <div class="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-phone text-xl text-gray-800"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-300">الهاتف</p>
+                                    <p class="text-white font-bold">01016977491</p>
+                                </div>
+                            </div>
+                            <div class="flex items-center space-x-4 space-x-reverse">
+                                <div class="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center">
+                                    <i class="fab fa-whatsapp text-xl text-gray-800"></i>
+                                </div>
+                                <div>
+                                    <p class="text-gray-300">واتساب</p>
+                                    <p class="text-white font-bold">01016977491</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="card-hover p-8">
+                        <h3 class="text-2xl font-bold text-white mb-6 text-center">ساعات العمل</h3>
+                        <div class="space-y-4">
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">الأحد - الخميس</span>
+                                <span class="text-white font-bold">9:00 ص - 10:00 م</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">الجمعة - السبت</span>
+                                <span class="text-white font-bold">10:00 ص - 11:00 م</span>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-8">
+                            <button onclick="contactWhatsApp()" class="glow-button w-full py-4 rounded-lg font-bold text-lg">
+                                <i class="fab fa-whatsapp ml-2"></i>تواصل عبر واتساب
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="glass-effect text-white py-12 mt-20 relative z-20">
+        <div class="container mx-auto px-6 text-center">
+            <div class="flex items-center justify-center mb-6">
+                <div class="w-12 h-12 bg-yellow-400 rounded-full flex items-center justify-center ml-4">
+                    <i class="fas fa-tshirt text-2xl text-gray-800"></i>
+                </div>
+                <h3 class="text-2xl font-bold gradient-text">تامر جابر للأقمشة</h3>
+            </div>
+            <p class="text-gray-400 mb-6">فخامة وجودة لا تُضاهى في عالم الأقمشة الفاخرة</p>
+            <div class="border-t border-gray-800 mt-8 pt-8">
+                <p class="text-gray-400">&copy; 2025 تامر جابر للأقمشة. جميع الحقوق محفوظة.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        let currentPage = 'homePage';
+        let fabrics = JSON.parse(localStorage.getItem('fabrics')) || [];
+        let editingId = null;
+
+        // إنشاء النجوم
+        function createStars() {
+            const starsContainer = document.getElementById('stars');
+            for (let i = 0; i < 200; i++) {
+                const star = document.createElement('div');
+                star.className = 'star';
+                star.style.left = Math.random() * 100 + '%';
+                star.style.top = Math.random() * 100 + '%';
+                star.style.animationDelay = Math.random() * 3 + 's';
+                star.style.animationDuration = (Math.random() * 2 + 1) + 's';
+                starsContainer.appendChild(star);
+            }
+        }
+
+        // إنشاء الجزيئات
+        function createParticles() {
+            const particlesContainer = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (Math.random() * 4 + 4) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        function showPage(pageId) {
+            console.log('Changing to page:', pageId);
+            
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            const targetPage = document.getElementById(pageId);
+            if (targetPage) {
+                targetPage.classList.add('active');
+                currentPage = pageId;
+                
+                if (pageId === 'traderPage' || pageId === 'viewerPage') {
+                    displayFabrics();
+                }
+                
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        function contactWhatsApp() {
+            const message = "مرحباً، أنا مهتم بمنتجاتكم";
+            const whatsappUrl = `https://wa.me/201016977491?text=${encodeURIComponent(message)}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        function displayFabrics() {
+            displayFabricsTable();
+            displayFabricsGallery();
+        }
+
+        function displayFabricsTable() {
+            const tableBody = document.getElementById('fabricsTableBody');
+            if (!tableBody) return;
+            
+            tableBody.innerHTML = '';
+            
+            if (fabrics.length === 0) {
+                tableBody.innerHTML = `
+                    <tr><td colspan="5" class="p-8 text-center text-gray-400">
+                        <i class="fas fa-inbox text-4xl mb-4 block"></i>لا توجد أقمشة مضافة بعد
+                    </td></tr>
+                `;
+                return;
+            }
+            
+            fabrics.forEach(fabric => {
+                const row = document.createElement('tr');
+                row.className = 'table-row';
+                row.innerHTML = `
+                    <td class="p-4 font-semibold text-white">${fabric.name}</td>
+                    <td class="p-4"><span class="px-3 py-1 bg-yellow-400 text-gray-800 rounded-full text-sm">${fabric.color}</span></td>
+                    <td class="p-4 font-bold text-yellow-400">${fabric.quantity}</td>
+                    <td class="p-4"><img src="${fabric.image}" alt="${fabric.name}" class="w-16 h-16 object-cover rounded-lg shadow-md"></td>
+                    <td class="p-4">
+                        <div class="flex space-x-2 space-x-reverse">
+                            <button onclick="editFabric(${fabric.id})" class="bg-yellow-400 text-gray-800 px-3 py-2 rounded-lg hover:bg-yellow-500 transition-colors">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button onclick="deleteFabric(${fabric.id})" class="bg-red-500 text-white px-3 py-2 rounded-lg hover:bg-red-600 transition-colors">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                        </div>
+                    </td>
+                `;
+                tableBody.appendChild(row);
+            });
+        }
+
+        function displayFabricsGallery() {
+            const gallery = document.getElementById('fabricsGallery');
+            if (!gallery) return;
+            
+            gallery.innerHTML = '';
+            
+            if (fabrics.length === 0) {
+                gallery.innerHTML = `
+                    <div class="col-span-full text-center py-12">
+                        <i class="fas fa-images text-6xl text-gray-600 mb-4"></i>
+                        <p class="text-xl text-gray-400">لا توجد أقمشة متاحة للعرض</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            fabrics.forEach((fabric, index) => {
+                const card = document.createElement('div');
+                card.className = 'card-hover overflow-hidden';
+                
+                card.innerHTML = `
+                    <div class="relative overflow-hidden">
+                        <img src="${fabric.image}" alt="${fabric.name}" class="w-full h-80 object-cover transition-transform duration-500 hover:scale-110">
+                        <div class="absolute top-4 right-4 bg-yellow-400 text-gray-800 px-3 py-1 rounded-full text-sm font-bold">متوفر</div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-2xl font-bold text-white mb-3">${fabric.name}</h3>
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-gray-300">اللون: <span class="font-semibold text-white">${fabric.color}</span></span>
+                            <span class="text-yellow-400 font-bold">الكمية: ${fabric.quantity}</span>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm text-gray-400">
+                                <i class="fas fa-calendar ml-1"></i>${new Date(fabric.created_at).toLocaleDateString('ar-EG')}
+                            </span>
+                            <button onclick="contactTrader(${fabric.id})" class="glow-button px-6 py-2 rounded-full">
+                                <i class="fas fa-phone ml-2"></i>تواصل
+                            </button>
+                        </div>
+                    </div>
+                `;
+                
+                gallery.appendChild(card);
+            });
+        }
+
+        function addFabric(formData) {
+            const fabric = {
+                id: Date.now(),
+                name: formData.get('name'),
+                color: formData.get('color'),
+                quantity: parseInt(formData.get('quantity')),
+                image: formData.get('image'),
+                created_at: new Date().toISOString()
+            };
+            
+            fabrics.push(fabric);
+            localStorage.setItem('fabrics', JSON.stringify(fabrics));
+            alert('تم إضافة القماش بنجاح!');
+            clearForm();
+            displayFabrics();
+        }
+
+        function deleteFabric(id) {
+            if (!confirm('هل أنت متأكد من حذف هذا القماش؟')) return;
+            
+            fabrics = fabrics.filter(f => f.id !== id);
+            localStorage.setItem('fabrics', JSON.stringify(fabrics));
+            alert('تم حذف القماش بنجاح!');
+            displayFabrics();
+        }
+
+        function editFabric(id) {
+            const fabric = fabrics.find(f => f.id === id);
+            if (!fabric) return;
+            
+            editingId = id;
+            
+            document.getElementById('fabricName').value = fabric.name;
+            document.getElementById('fabricColor').value = fabric.color;
+            document.getElementById('fabricQuantity').value = fabric.quantity;
+            
+            const previewDiv = document.getElementById('imagePreview');
+            const previewImg = document.getElementById('previewImg');
+            previewDiv.classList.remove('hidden');
+            previewImg.src = fabric.image;
+            
+            const submitBtn = document.querySelector('#addFabricForm button[type="submit"]');
+            submitBtn.innerHTML = '<i class="fas fa-save ml-2"></i> تحديث القماش';
+            
+            document.getElementById('addFabricForm').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function updateFabric(formData) {
+            const fabricIndex = fabrics.findIndex(f => f.id === editingId);
+            if (fabricIndex === -1) return;
+            
+            const updatedFabric = {
+                ...fabrics[fabricIndex],
+                name: formData.get('name'),
+                color: formData.get('color'),
+                quantity: parseInt(formData.get('quantity'))
+            };
+            
+            if (formData.get('image') && formData.get('image') !== 'data:') {
+                updatedFabric.image = formData.get('image');
+            }
+            
+            fabrics[fabricIndex] = updatedFabric;
+            localStorage.setItem('fabrics', JSON.stringify(fabrics));
+            alert('تم تحديث القماش بنجاح!');
+            clearForm();
+            displayFabrics();
+        }
+
+        function clearForm() {
+            document.getElementById('addFabricForm').reset();
+            document.getElementById('imagePreview').classList.add('hidden');
+            editingId = null;
+            
+            const submitBtn = document.querySelector('#addFabricForm button[type="submit"]');
+            submitBtn.innerHTML = '<i class="fas fa-plus ml-2"></i> إضافة القماش';
+        }
+
+        function setupImagePreview() {
+            const imageInput = document.getElementById('fabricImage');
+            const imageUploadArea = document.getElementById('imageUploadArea');
+            const imagePreview = document.getElementById('imagePreview');
+            const previewImg = document.getElementById('previewImg');
+            
+            imageInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(e) {
+                        previewImg.src = e.target.result;
+                        imagePreview.classList.remove('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            imageUploadArea.addEventListener('click', () => imageInput.click());
+            
+            imageUploadArea.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                imageUploadArea.classList.add('border-yellow-400');
+            });
+            
+            imageUploadArea.addEventListener('dragleave', () => {
+                imageUploadArea.classList.remove('border-yellow-400');
+            });
+            
+            imageUploadArea.addEventListener('drop', (e) => {
+                e.preventDefault();
+                imageUploadArea.classList.remove('border-yellow-400');
+                
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    imageInput.files = files;
+                    imageInput.dispatchEvent(new Event('change'));
+                }
+            });
+        }
+
+        function contactTrader(fabricId) {
+            const fabric = fabrics.find(f => f.id === fabricId);
+            if (!fabric) return;
+            
+            const message = `مرحباً، أنا مهتم بشراء قماش ${fabric.name} باللون ${fabric.color}`;
+            const whatsappUrl = `https://wa.me/201016977491?text=${encodeURIComponent(message)}`;
+            
+            window.open(whatsappUrl, '_blank');
+        }
+
+        function setupForms() {
+            const addFabricForm = document.getElementById('addFabricForm');
+            if (addFabricForm) {
+                addFabricForm.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    
+                    const formData = new FormData();
+                    formData.append('name', document.getElementById('fabricName').value);
+                    formData.append('color', document.getElementById('fabricColor').value);
+                    formData.append('quantity', document.getElementById('fabricQuantity').value);
+                    
+                    const imageFile = document.getElementById('fabricImage').files[0];
+                    if (imageFile) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            formData.append('image', e.target.result);
+                            
+                            if (editingId) {
+                                updateFabric(formData);
+                            } else {
+                                addFabric(formData);
+                            }
+                        };
+                        reader.readAsDataURL(imageFile);
+                    } else {
+                        formData.append('image', 'data:');
+                        
+                        if (editingId) {
+                            updateFabric(formData);
+                        } else {
+                            addFabric(formData);
+                        }
+                    }
+                });
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('تم تحميل الموقع بنجاح!');
+            
+            createStars();
+            createParticles();
+            
+            setupForms();
+            setupImagePreview();
+            displayFabrics();
+        });
+    </script>
+</body>
+</html>
